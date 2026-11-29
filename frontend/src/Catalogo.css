@@ -1,3 +1,78 @@
+/* catalogo y filtro */
+.catalog-header {
+  max-width: 1200px;
+  margin: 40px auto 20px;
+  padding: 0 20px;
+}
+
+.catalog-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.catalog-title-row h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 8px 0 0;
+  color: #ffffff;
+}
+
+.sort-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.sort-select {
+  background-color: #16181e;
+  color: #ffffff;
+  border: 1px solid #2a2d37;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+/* Píldoras de categorías */
+.filter-pills {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.pill {
+  background-color: #16181e;
+  color: #b0b5c0;
+  border: 1px solid #262932;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.pill:hover {
+  border-color: #4b5563;
+  color: #ffffff;
+}
+
+.pill.active {
+  background-color: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+  font-weight: 600;
+}
+
 /* cuadricula de peliculas */
 .catalog-grid-section {
   max-width: 1200px;
@@ -140,4 +215,116 @@
   .movies-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* paginacion visual */
+.pagination-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #22252e;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.pagination-info {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-btn {
+  background-color: #16181e;
+  color: #d1d5db;
+  border: 1px solid #262932;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.page-btn:hover:not(.disabled):not(.active) {
+  border-color: #4b5563;
+  color: #ffffff;
+}
+
+.page-btn.active {
+  background-color: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+}
+
+.page-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-dots {
+  color: #6b7280;
+  padding: 0 4px;
+}
+
+/* pie de pagina */
+.site-footer {
+  background-color: #0b0c0f;
+  border-top: 1px solid #1f222a;
+  padding: 40px 20px 24px;
+  margin-top: 40px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #1a1d24;
+}
+
+.footer-brand p {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  max-width: 360px;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 20px auto 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #6b7280;
+  flex-wrap: wrap;
+  gap: 10px;
 }

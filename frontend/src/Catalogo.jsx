@@ -33,7 +33,7 @@ export function Catalogo() {
         </div>
       </header>
 
-      {/* 2. cabecera de catalogo y filtro */}
+      {/* cabecera de catalogo y filtro*/}
       <section className="catalog-header">
         <div className="catalog-title-row">
           <div>
@@ -63,12 +63,12 @@ export function Catalogo() {
         </div>
       </section>
 
-      { /* cuadriculas de peliculas */}
-      <section className='catalog-grid-section'>
-        <div className='movies-grid'>
-          { peliculas.map((peli) => (
-            <article key={peli.id} className='movie-card'>
-              <div className='card-poster-wrapper'>
+      {/* cuadriculas de peliculas */}
+      <section className="catalog-grid-section">
+        <div className="movies-grid">
+          {peliculas.map((peli) => (
+            <article key={peli.id} className="movie-card">
+              <div className="card-poster-wrapper">
                 <img src={peli.poster} alt={peli.titulo} />
                 <span className="badge-quality">{peli.calidad}</span>
                 <div className="card-overlay">
@@ -89,7 +89,41 @@ export function Catalogo() {
             </article>
           ))}
         </div>
+
+        {/* paginacion visual */}
+        <div className="pagination-bar">
+          <span className="pagination-info">Mostrando 1–8 de 1,240 títulos restaurados</span>
+          <div className="pagination-controls">
+            <button className="page-btn disabled">← Anterior</button>
+            <button className="page-btn active">1</button>
+            <button className="page-btn">2</button>
+            <button className="page-btn">3</button>
+            <span className="page-dots">...</span>
+            <button className="page-btn">155</button>
+            <button className="page-btn">Siguiente →</button>
+          </div>
+        </div>
       </section>
+
+      {/* pie de la pagina */}
+      <footer className="site-footer">
+        <div className="footer-content">
+          <div className="footer-brand">
+            <span className="brand">● STREAMBIT</span>
+            <p>Plataforma abierta de preservación y difusión cinematográfica en alta definición.</p>
+          </div>
+          <div className="footer-links">
+            <a href="#acerca">Acerca del Archivo</a>
+            <a href="#restauracion">Estándares 4K</a>
+            <a href="#licencias">Licencias Públicas</a>
+            <a href="#contacto">Contacto</a>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© 2026 STREAMBIT · Archivo Fílmico Digital</span>
+          <span>Transmisión libre y pública</span>
+        </div>
+      </footer>
     </div>
   )
 }
