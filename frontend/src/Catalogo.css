@@ -1,73 +1,143 @@
-.catalog-header {
-    max-width: 1200px;
-    margin: 40px auto 20px;
-    padding: 0 20px;
+/* cuadricula de peliculas */
+.catalog-grid-section {
+  max-width: 1200px;
+  margin: 24px auto 60px;
+  padding: 0 20px;
 }
 
-.catalog-title-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
-    gap: 16px;
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
 }
 
-.catalog-title-row h1 {
-    font-size: 2.2rem;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin: 8px 0 0;
-    color: #ffffff;
+.movie-card {
+  background-color: #14151a;
+  border: 1px solid #22252e;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
 }
 
-.sort-box {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #9ca3af;
-    font-size: 0.9rem;
+.movie-card:hover {
+  transform: translateY(-5px);
+  border-color: #3f4454;
 }
 
-.sort-select {
-    background-color: #16181e;
-    color: #ffffff;
-    border: 1px solid #2a2d37;
-    padding: 8px 14px;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    outline: none;
+.card-poster-wrapper {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background-color: #0b0b0e;
 }
 
-/* filtro */
-.filter-pills {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    padding-bottom: 10px;
+.card-poster-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
 }
 
-.pill {
-    background-color: #16181e;
-    color: #b0b5c0;
-    border: 1px solid #262932;
-    padding: 8px 18px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.2s ease;
+.movie-card:hover .card-poster-wrapper img {
+  transform: scale(1.04);
 }
 
-.pill:hover {
-    border-color: #4b5563;
-    color: #ffffff;
+/* etiqueta 4K / HD arriba a la izquierda */
+.badge-quality {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: rgba(11, 11, 14, 0.85);
+  color: #f4f4f6;
+  border: 1px solid #2e323d;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
 }
 
-.pill.active {
-    background-color: #e11d48;
-    border-color: #e11d48;
-    color: #ffffff;
-    font-weight: 600;
+/* Calificación abajo a la izquierda */
+.card-rating {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background-color: rgba(11, 11, 14, 0.85);
+  color: #f59e0b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* Capa oscura y botón al pasar el mouse */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 11, 14, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.movie-card:hover .card-overlay {
+  opacity: 1;
+}
+
+.btn-card-play {
+  background-color: #e11d48;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+/* Textos debajo del póster */
+.card-info {
+  padding: 14px;
+}
+
+.card-info h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.card-genre {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+/* Adaptación para pantallas medianas y pequeñas */
+@media (max-width: 960px) {
+  .movies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .movies-grid {
+    grid-template-columns: 1fr;
+  }
 }
