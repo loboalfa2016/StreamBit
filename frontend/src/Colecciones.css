@@ -131,6 +131,7 @@
   border: none;
   padding: 0;
   background: transparent;
+  transform: scale(1.12);
 }
 
 .featured-badge-count {
