@@ -1,153 +1,211 @@
-/* --- Cabecera --- */
-.collections-header {
+/* --- CUADRICULA DE COLECCIONES --- */
+.collections-grid-section {
   max-width: 1200px;
-  margin: 40px auto 28px;
+  margin: 0 auto 60px;
   padding: 0 20px;
-  text-align: center;
 }
 
-.collections-header h1 {
-  font-size: 2.2rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  margin: 8px 0 10px;
-  color: #ffffff;
-}
-
-.collections-subtitle {
-  color: #9ca3af;
-  font-size: 0.95rem;
-  max-width: 680px;
-  line-height: 1.5;
-  margin: 0 auto 24px;
-}
-
-.collections-pills {
+.collections-section-head {
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-bottom: 8px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
 }
 
-.pill {
-  background-color: #16181e;
-  color: #b0b5c0;
-  border: 1px solid #262932;
-  padding: 8px 18px;
-  border-radius: 20px;
+.collections-section-head h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+}
+
+.collections-section-head span {
   font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s ease;
+  color: #9ca3af;
 }
 
-.pill:hover {
-  border-color: #4b5563;
-  color: #ffffff;
-}
-
-.pill.active {
-  background-color: #e11d48;
-  border-color: #e11d48;
-  color: #ffffff;
-  font-weight: 600;
-}
-
-/* --- COLECCIÓN DESTACADA (HERO BANNER) --- */
-.featured-collection-section {
-  max-width: 1200px;
-  margin: 0 auto 48px;
-  padding: 0 20px;
-}
-
-.featured-collection-card {
+.collections-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.collection-card {
   background-color: #14151a;
   border: 1px solid #22252e;
   border-radius: 12px;
   overflow: hidden;
-}
-
-.featured-collection-info {
-  padding: 36px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
 }
 
-.featured-tag {
-  color: #f59e0b;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin-bottom: 12px;
+.collection-card:hover {
+  transform: translateY(-5px);
+  border-color: #3f4454;
 }
 
-.featured-collection-info h2 {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1.25;
-  margin-bottom: 14px;
-}
-
-.featured-collection-info p {
-  color: #b0b5c0;
-  font-size: 0.92rem;
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-.featured-meta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-size: 0.85rem;
-  color: #9ca3af;
-  margin-bottom: 24px;
-  flex-wrap: wrap;
-}
-
-.featured-collection-visual {
+/* Mosaico de 3 imágenes en la parte superior de la tarjeta */
+.collection-collage {
   position: relative;
-  min-height: 280px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  height: 170px;
   background-color: #0b0b0e;
+  overflow: hidden;
 }
 
-.featured-collection-visual img {
+.collection-collage img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.35s ease;
 }
 
-.featured-badge-count {
+.collection-card:hover .collection-collage img {
+  transform: scale(1.04);
+}
+
+.collection-pill-badge {
   position: absolute;
-  bottom: 16px;
-  right: 16px;
+  top: 10px;
+  left: 10px;
   background-color: rgba(11, 11, 14, 0.88);
-  color: #ffffff;
+  color: #f4f4f6;
   border: 1px solid #2e323d;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
 }
 
-@media (max-width: 820px) {
-  .featured-collection-card {
-    grid-template-columns: 1fr;
-  }
+.collection-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: left;
+}
 
-  .featured-collection-visual {
-    min-height: 200px;
-    order: -1;
+.collection-card-body h4 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.collection-card-body p {
+  font-size: 0.86rem;
+  color: #9ca3af;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.collection-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid #1f222b;
+  gap: 10px;
+}
+
+.collection-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+.btn-collection-view {
+  background: transparent;
+  border: none;
+  color: #e11d48;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.collection-card:hover .btn-collection-view {
+  color: #fb7185;
+}
+
+/* --- PIE DE PAGINA (FOOTER) --- */
+.site-footer {
+  background-color: #0b0c0f;
+  border-top: 1px solid #1f222a;
+  padding: 40px 20px 24px;
+  margin-top: 40px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #1a1d24;
+}
+
+.footer-brand {
+  text-align: left;
+}
+
+.footer-brand p {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  max-width: 360px;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 20px auto 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #6b7280;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Responsivo */
+@media (max-width: 960px) {
+  .collections-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .collections-grid {
+    grid-template-columns: 1fr;
   }
 }
